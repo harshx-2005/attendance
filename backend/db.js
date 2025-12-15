@@ -8,16 +8,18 @@ const dbConfig = {
   user: process.env.DB_USER,
   password: process.env.DB_PASS,
   database: process.env.DB_NAME,
+  port: process.env.DB_PORT || 3306,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0
 };
 
-// Enable SSL for remote database connections (Render, Aiven, TiDB)
-if (process.env.DB_HOST !== 'localhost' && process.env.DB_HOST !== '127.0.0.1') {
-    dbConfig.ssl = {
-        rejectUnauthorized: false
-    };
+// Enable SSL for all remote connections
+if (process.env.DB_HOST && !process.env.DB_HOST.includes('localhost')) {
+  dbConfig.ssl = {
+    minVersion: 'TLSv1.2',
+    rejectUnauthorized: false
+  };
 }
 
 const pool = mysql.createPool(dbConfig);
