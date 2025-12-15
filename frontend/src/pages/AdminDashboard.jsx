@@ -17,9 +17,11 @@ const AdminDashboard = () => {
         if (!timeString) return '--';
         const [hours, minutes, seconds] = timeString.split(':');
         const date = new Date();
-        date.setHours(hours);
-        date.setMinutes(minutes);
-        date.setSeconds(seconds);
+        // Server sends UTC time (e.g. Render), so set it as UTC
+        date.setUTCHours(hours);
+        date.setUTCMinutes(minutes);
+        date.setUTCSeconds(seconds);
+        // Display in user's local timezone
         return date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
     };
 
